@@ -1,21 +1,26 @@
 <template>
   <div id="main-app">
-    <multilevel-accordion :items="yourDynamicData" />
+    <MultilevelAccordion type="submit" :items="yourDynamicData">
+      Submit
+    </MultilevelAccordion>
+    <!-- <multilevel-accordion :items="yourDynamicData" /> -->
   </div>
 </template>
 <script>
-import MultilevelAccordion from "./components/MultilevelAccordion.vue";
+import { MultilevelAccordion } from "multilevel-accordion";
+// import MultilevelAccordion from "./components/MultilevelAccordion.vue";
 export default {
   name: "app",
   components: {
     // NestedAccordion,
-    MultilevelAccordion,
+    // MultilevelAccordion,
+    MultilevelAccordion: MultilevelAccordion,
   },
   data() {
     return {
       yourDynamicData: [
         {
-          title: "List Item 1",
+          title: "List Item 111",
           content: "Content for List Item 1",
           children: [
             {
@@ -39,6 +44,16 @@ export default {
                 {
                   title: "Grandchild Item 1.2.1",
                   content: "Content for Grandchild Item 1.2.1",
+                  children: [
+                    {
+                      title: "Grandchild ItemBBBBBBBB 1.2.1",
+                      content: "Content for Grandchild Item 1.2.1",
+                    },
+                    {
+                      title: "Grandchild ItemCCCCCCCCC 1.2.1",
+                      content: "Content for Grandchild Item 1.2.2",
+                    },
+                  ],
                 },
                 {
                   title: "Grandchild Item 1.2.1",
@@ -65,7 +80,13 @@ export default {
         },
         // ... more list items with potential nested children
       ],
+      isDisabled: false,
     };
+  },
+  methods: {
+    handleClick() {
+      console.log("Custom button clicked!");
+    },
   },
 };
 </script>
