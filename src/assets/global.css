@@ -1,0 +1,68 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Roboto, Arial, Helvetica, sans-serif !important;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  /*------scroll bar-------------*/
+  /* width */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px #fff;
+    border-radius: 10px;
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #c5c5c5;
+    border-radius: 10px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c5c5c5;
+  }
+  /*------scroll bar end here-------------*/
+  .font-size-9 {
+    font-size: 9px !important;
+  }
+  .font-size-10 {
+    font-size: 10px !important;
+  }
+  .font-size-11 {
+    font-size: 11px !important;
+  }
+  .font-size-12 {
+    font-size: 12px !important;
+  }
+  .font-size-13 {
+    font-size: 13px !important;
+  }
+  .font-size-14 {
+    font-size: 14px !important;
+  }
+  .font-size-15 {
+    font-size: 15px !important;
+  }
+  .font-size-16 {
+    font-size: 16px !important;
+  }
+  .font-size-17 {
+    font-size: 17px !important;
+  }
+  .font-size-18 {
+    font-size: 18px !important;
+  }
+  .font-weight-600 {
+    font-weight: 600 !important;
+  }
+  
