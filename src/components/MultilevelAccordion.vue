@@ -18,7 +18,7 @@
     >
       {{ item.title }}
     </button>
-    <div class="content-style" v-else>Non btn {{ item.content }}</div>
+    <div class="content-style" v-else>{{ item.content }}</div>
     <div
       class="accordion-collapse accordion-content"
       :class="[
@@ -29,9 +29,9 @@
       v-if="activeIndexes.includes(index)"
     >
       <template v-if="item.children">
-        <multilevel-accordion :items="item.children" />
+        <nested-vue-accordion :items="item.children" />
       </template>
-      <div class="content-style" v-else>text {{ item.content }}</div>
+      <div class="content-style" v-else>{{ item.content }}</div>
     </div>
   </div>
 </template>
@@ -73,8 +73,6 @@ export default {
 @import url("@/assets/accordion.css");
 
 .accordion {
-  /* display: flex;
-    flex-direction: column; */
   margin: 0;
   padding: 0;
 }

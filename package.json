@@ -1,5 +1,5 @@
 {
-  "name": "multilevel-accordion",
+  "name": "nested-vue-accordion",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "1.11.3",
     "core-js": "^3.8.3",
-    "my-button-package": "^1.0.0",
+    "nested-vue-accordion": "^1.0.0",
     "vue": "^3.2.13"
   },
   "devDependencies": {

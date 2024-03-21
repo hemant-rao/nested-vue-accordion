@@ -1,4 +1,4 @@
-# multilevel-accordion
+# nested-vue-accordion
 
 ## Project setup
 ```
