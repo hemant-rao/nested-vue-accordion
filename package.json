@@ -11,7 +11,7 @@
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "1.11.3",
     "core-js": "^3.8.3",
-    "nested-vue-accordion": "^1.0.0",
+    "nested-vue-accordion": "^1.0.5",
     "vue": "^3.2.13"
   },
   "devDependencies": {
