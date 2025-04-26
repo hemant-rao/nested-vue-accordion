@@ -1,118 +1,148 @@
 <template>
-  <div
-    class="accordion accordion-flush"
-    :class="[item.children ? 'have-child' : 'no-child']"
-    v-for="(item, index) in items"
-    :key="index"
-  >
-    <button
-      v-if="item.title && item.children"
-      type="button"
-      class="accordion-button"
-      :class="{ collapsed: !activeIndexes.includes(index) }"
-      data-bs-toggle="collapse"
-      :data-bs-target="`#collapse${index + 1}`"
-      :aria-expanded="activeIndexes.includes(index)"
-      :aria-controls="`collapse${index + 1}`"
-      @click="toggleContent(index)"
-    >
-      {{ item.title }}
-    </button>
-    <div class="content-style" v-else>{{ item.content }}</div>
+  <div class="nested-accordion" :class="['accordion-level-' + level]">
     <div
-      class="accordion-collapse accordion-content"
-      :class="[
-        { collapse: !activeIndexes.includes(index) },
-        item.children ? 'have-child' : 'no-child',
-      ]"
-      :id="`collapse${index + 1}`"
-      v-if="activeIndexes.includes(index)"
+      v-for="(item, index) in items"
+      :key="item.id || index"
+      class="accordion-item"
     >
-      <template v-if="item.children">
-        <nested-vue-accordion :items="item.children" />
-      </template>
-      <div class="content-style" v-else>{{ item.content }}</div>
+      <div class="accordion-header">
+        <slot
+          :item="item"
+          :level="level"
+          :isOpen="isItemOpen(item)"
+          :toggle="() => toggleItem(item)"
+        />
+      </div>
+
+      <div
+        v-if="isItemOpen(item) && item.children && item.children.length"
+        class="accordion-children"
+      >
+        <nested-vue-accordion
+          :items="item.children"
+          :level="level + 1"
+          v-slot="slotProps"
+        >
+          <slot v-bind="slotProps" />
+        </nested-vue-accordion>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+import { v4 as uuidv4 } from "uuid";
+
 export default {
-  name: "MultilevelAccordion",
+  name: "NestedVueAccordion",
   props: {
     items: {
       type: Array,
       required: true,
     },
+    level: {
+      type: Number,
+      required: true,
+    },
+    // Option to control if multiple items can be open at the same level
+    allowMultipleOpen: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
-      activeIndexes: [],
-      accordionId: "",
+      openItems: new Set(), // Using a Set for efficient tracking of open items
     };
   },
   methods: {
-    toggleContent(index) {
-      const currentIndex = this.activeIndexes.indexOf(index);
-      if (currentIndex !== -1) {
-        this.activeIndexes.splice(currentIndex, 1);
+    ensureItemId(item) {
+      if (!item.id) {
+        item.id = uuidv4();
+      }
+      return item.id;
+    },
+    toggleItem(item) {
+      const itemId = this.ensureItemId(item);
+      if (this.openItems.has(itemId)) {
+        this.openItems.delete(itemId); // Close the item
       } else {
-        this.activeIndexes.push(index);
+        if (!this.allowMultipleOpen) {
+          // Close other items at the same level
+          const parentItemId = this.getParentItemId(item);
+          this.openItems = new Set(
+            [...this.openItems].filter((id) => {
+              const openItem = this.findItemById(id, this.items);
+              return (
+                !openItem ||
+                this.getParentItemId(openItem) !== parentItemId ||
+                openItem.level !== this.level
+              );
+            })
+          );
+        }
+        this.openItems.add(itemId); // Open the item
       }
     },
-    dynamicIdGenerate() {
-      let id = "id" + Math.random().toString(16).slice(2);
-      this.accordionId = id;
-      return this.accordionId;
+    isItemOpen(item) {
+      return this.openItems.has(this.ensureItemId(item));
+    },
+    getParentItemId(item) {
+      // This is a basic way to try and infer the parent.
+      // For more complex scenarios, you might need to pass parent IDs in your data.
+      const index = this.items.indexOf(item);
+      if (this.level > 0 && index !== -1) {
+        // We can't reliably get the *direct* parent ID without more info in the data.
+        // This attempts to find another open item at the *previous* level.
+        for (const openItemId of this.openItems) {
+          const openItem = this.findItemById(
+            openItemId,
+            this.$parent.yourDynamicData
+          ); // Adjust based on your App.vue data structure
+          if (
+            openItem &&
+            openItem.children &&
+            openItem.children.includes(item)
+          ) {
+            return openItemId;
+          }
+        }
+      }
+      return null;
+    },
+    findItemById(id, items) {
+      for (const item of items) {
+        if (item.id === id) {
+          return item;
+        }
+        if (item.children) {
+          const found = this.findItemById(id, item.children);
+          if (found) {
+            return found;
+          }
+        }
+      }
+      return null;
     },
   },
 };
 </script>
 
 <style scoped>
-@import url("@/assets/accordion.css");
-
-.accordion {
-  margin: 0;
-  padding: 0;
+.nested-accordion {
+  /* Styles for the nested accordion container */
 }
 
-.accordion-button {
-  border: none;
-  cursor: pointer;
-  padding: 16px 18px;
-  text-align: left;
-  width: 100%;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  transition: 0.3s;
+.accordion-item {
+  /* Styles for each accordion item */
 }
-.accordion-button[aria-expanded="true"] {
-  background-color: #f3f3f3;
+
+.accordion-header {
+  /* Styles for the accordion header */
 }
-.accordion-button:hover {
-  opacity: 0.8;
-}
-.accordion-button:focus {
-  box-shadow: none;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-}
-.accordion-content {
-  padding: 0 0 0 18px;
-  transition: max-height 0.3s ease-in-out;
-}
-.content-style {
-  padding: 16px 18px;
-  border: 1px solid #ddd;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  display: flex;
-  max-width: 200px;
-  max-height: 200px;
-}
-.have-child .no-child {
-  display: inline-block;
-  margin-right: 15px;
+
+.accordion-children {
+  /* Styles for the nested children container */
+  padding-left: 15px; /* Indentation for child levels */
 }
 </style>
