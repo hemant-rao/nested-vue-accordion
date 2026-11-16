@@ -1115,8 +1115,12 @@ Base classes are stable and prefixed with `mva-`. Add your own through
 | Command | What it does |
 |---|---|
 | `npm run serve` | Demo dev server (Vue CLI). |
-| `npm run build` | Production demo build. |
+| `npm run build` | Production demo build (outputs to `dist-demo/`). |
 | `npm run build:lib` | Library build (Vite): ESM + CJS + UMD + CSS. |
+| `npm run playground` | Build the library, install it into `playground/` with npm, and start the consumer dev server on port 5174. |
+| `npm run playground:build` | Build the consumer playground as a production app. |
+| `npm run check:package` | Pack dry-run: checks every declared entry point and that dev files stay out of the tarball. |
+| `npm publish` | Runs `check:package` first via `prepublishOnly`, so a fresh library build is always published. |
 | `npm run lint` | ESLint over the repo. |
 | `npm run lint:fix` | ESLint with autofix. |
 
@@ -1143,6 +1147,38 @@ types/index.d.ts                   Public TypeScript declarations
 ```
 
 Vue is a peer dependency (`^3.5.0`). There are no runtime dependencies.
+
+### Consumer playground
+
+`playground/` is a separate Vite app that installs this repository as an npm
+package (`"nested-vue-accordion": "file:.."`). It imports the public entry
+points only:
+
+```js
+import MultilevelAccordion from 'nested-vue-accordion'
+import 'nested-vue-accordion/style.css'
+```
+
+Start it with:
+
+```bash
+npm run playground
+# builds dist/, installs the package into playground/node_modules
+# and serves the consumer page at http://localhost:5174
+```
+
+The page exercises live tree state, search, tri-state selection, drag & drop,
+lazy loading, persistence, undo/redo, CRUD, the imperative API, custom slots,
+`fields` mapping and adapter functions. Use it whenever you change the library:
+
+1. `npm run playground` rebuilds `dist/` before starting, so you are testing
+   the real package output.
+2. `npm run playground:build` verifies that a production bundler can consume
+   the same exports.
+3. `npm run check:package` runs `npm pack --dry-run` and fails if an entry
+   point is missing or if `playground/`, `scripts/` or build configs leak into
+   the tarball. The root `files` whitelist already keeps the playground out of
+   the published package.
 
 ### Browser support
 

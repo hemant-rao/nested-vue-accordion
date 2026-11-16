@@ -64,6 +64,11 @@
     "build": "vue-cli-service build",
     "build:lib": "vite build --config vite.lib.config.mjs",
     "build:demo": "vue-cli-service build",
+    "playground:install": "npm run build:lib && npm --prefix playground install --no-audit --no-fund",
+    "playground": "npm run playground:install && npm --prefix playground run dev",
+    "playground:build": "npm run playground:install && npm --prefix playground run build",
+    "check:package": "npm run build:lib && node scripts/check-package.mjs",
+    "prepublishOnly": "npm run check:package",
     "lint": "vue-cli-service lint",
     "lint:fix": "vue-cli-service lint --fix",
     "audit:fix": "npm audit fix"

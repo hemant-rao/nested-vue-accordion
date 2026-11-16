@@ -1,0 +1,20 @@
+{
+  "name": "nested-vue-accordion-playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "End-user consumer playground for nested-vue-accordion. Installs the package with npm and imports its public entry points.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "nested-vue-accordion": "file:..",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.3.8"
+  }
+}
