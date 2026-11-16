@@ -1,0 +1,1380 @@
+/* ==========================================================================
+   MultilevelAccordion — theme tokens
+   --------------------------------------------------------------------------
+   Defaults live on the root accordion only. Nested recursive levels inherit
+   them, so consumers can theme the whole tree from a wrapper.
+   ========================================================================== */
+:where(.mva-accordion--root) {
+  /* Typography */
+  --mva-font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mva-font-size: 0.9375rem;
+  --mva-line-height: 1.45;
+  --mva-title-size: 0.9375rem;
+  --mva-subtitle-size: 0.78rem;
+
+  /* Colors */
+  --mva-text: #0f172a;
+  --mva-text-muted: #5b6b82;
+  --mva-text-soft: #8a99ad;
+  --mva-surface: #ffffff;
+  --mva-surface-soft: #f7f9fc;
+  --mva-border: #e3e9f2;
+  --mva-border-strong: #cbd5e1;
+  --mva-tone: #2563eb;
+  --mva-tone-1: #4f46e5;
+  --mva-tone-2: #0f9488;
+  --mva-tone-3: #d97706;
+  --mva-tone-4: #db2777;
+  --mva-tone-5: #0284c7;
+  --mva-tone-6: #7c3aed;
+  --mva-tone-7: #e11d48;
+  --mva-tone-8: #65a30d;
+  --mva-ring: rgb(37 99 235 / 0.22);
+  --mva-success: #10b981;
+  --mva-warning: #f59e0b;
+  --mva-danger: #ef4444;
+  --mva-info: #0ea5e9;
+
+  /* Shape & spacing */
+  --mva-radius: 16px;
+  --mva-radius-md: 12px;
+  --mva-radius-sm: 9px;
+  --mva-gap: 0.7rem;
+  --mva-grid-gap: 1rem;
+  --mva-grid-cols: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  --mva-pad-y: 0.85rem;
+  --mva-pad-x: 1rem;
+  --mva-header-h: 3.5rem;
+  --mva-icon-size: 1.55rem;
+  --mva-avatar-size: 1.95rem;
+
+  /* Motion */
+  --mva-duration: 200ms;
+  --mva-duration-slow: 280ms;
+  --mva-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Elevation */
+  --mva-shadow-card: 0 1px 2px rgb(15 23 42 / 0.04),
+    0 10px 30px -22px rgb(15 23 42 / 0.28);
+  --mva-shadow-open: 0 2px 4px rgb(15 23 42 / 0.04),
+    0 22px 45px -28px rgb(37 99 235 / 0.4);
+  --mva-shadow-focus: 0 0 0 4px var(--mva-ring);
+}
+
+/* ==========================================================================
+   Root / layout
+   ========================================================================== */
+.mva-accordion {
+  width: 100%;
+  min-width: 0;
+  font-family: var(--mva-font-family);
+  font-size: var(--mva-font-size);
+  line-height: var(--mva-line-height);
+  color: var(--mva-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mva-accordion--layout-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mva-gap);
+}
+
+.mva-accordion--layout-grid {
+  display: grid;
+  grid-template-columns: var(--mva-grid-cols);
+  gap: var(--mva-grid-gap);
+  align-items: start;
+}
+
+/* Search and empty states span the full grid width. */
+.mva-accordion--layout-grid > .mva-search,
+.mva-accordion--layout-grid > .mva-empty {
+  grid-column: 1 / -1;
+}
+
+/* An open grid card spans the whole row so its nested tree has room and the
+   grid never leaves a tall empty column beside it. */
+.mva-accordion--layout-grid > .mva-item--open {
+  grid-column: 1 / -1;
+}
+
+/* Size presets (root only; nested levels keep their compact tree rhythm). */
+.mva-accordion--size-sm {
+  --mva-header-h: 3rem;
+  --mva-pad-y: 0.65rem;
+  --mva-pad-x: 0.8rem;
+  --mva-title-size: 0.9rem;
+  --mva-font-size: 0.9rem;
+  --mva-avatar-size: 1.75rem;
+  --mva-icon-size: 1.4rem;
+}
+
+.mva-accordion--size-lg {
+  --mva-header-h: 3.95rem;
+  --mva-pad-y: 1rem;
+  --mva-pad-x: 1.15rem;
+  --mva-title-size: 1rem;
+  --mva-subtitle-size: 0.82rem;
+  --mva-font-size: 1rem;
+  --mva-avatar-size: 2.2rem;
+  --mva-icon-size: 1.7rem;
+}
+
+/* Nested levels get tighter, smaller typography while keeping alignment. */
+.mva-accordion[data-depth='1'] {
+  --mva-gap: 0.32rem;
+  --mva-pad-y: 0.6rem;
+  --mva-pad-x: 0.7rem;
+  --mva-header-h: 2.85rem;
+  --mva-title-size: 0.875rem;
+  --mva-subtitle-size: 0.72rem;
+  --mva-icon-size: 1.35rem;
+  --mva-avatar-size: 1.7rem;
+}
+
+.mva-accordion[data-depth='2'],
+.mva-accordion[data-depth='3'],
+.mva-accordion[data-depth='4'] {
+  --mva-gap: 0.18rem;
+  --mva-pad-y: 0.5rem;
+  --mva-pad-x: 0.62rem;
+  --mva-header-h: 2.45rem;
+  --mva-title-size: 0.845rem;
+  --mva-subtitle-size: 0.7rem;
+  --mva-icon-size: 1.2rem;
+  --mva-avatar-size: 1.55rem;
+}
+
+/* ==========================================================================
+   Search
+   ========================================================================== */
+.mva-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.mva-search-icon {
+  position: absolute;
+  inset-inline-start: 0.82rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--mva-text-soft);
+  pointer-events: none;
+}
+
+.mva-search-input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding-block: 0.62rem;
+  padding-inline: 2.35rem 2.4rem;
+  border: 1px solid var(--mva-border);
+  border-radius: var(--mva-radius-md);
+  background: var(--mva-surface-soft);
+  color: var(--mva-text);
+  font: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color var(--mva-duration) var(--mva-ease),
+    background-color var(--mva-duration) var(--mva-ease),
+    box-shadow var(--mva-duration) var(--mva-ease);
+}
+
+.mva-search--active .mva-search-input {
+  padding-inline-end: 5.35rem;
+  background: var(--mva-surface);
+}
+
+.mva-search-input::placeholder {
+  color: var(--mva-text-soft);
+}
+
+.mva-search-input:focus {
+  border-color: color-mix(in srgb, var(--mva-tone) 55%, var(--mva-border));
+  background: var(--mva-surface);
+  box-shadow: var(--mva-shadow-focus);
+}
+
+.mva-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mva-search-count {
+  position: absolute;
+  inset-inline-end: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.38rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mva-tone) 10%, transparent);
+  color: var(--mva-tone);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.mva-search-clear {
+  position: absolute;
+  inset-inline-end: 0.34rem;
+  display: grid;
+  place-items: center;
+  width: 1.72rem;
+  height: 1.72rem;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mva-text-soft);
+  cursor: pointer;
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    color var(--mva-duration) var(--mva-ease);
+}
+
+.mva-search-clear svg {
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+.mva-search-clear:hover {
+  background: color-mix(in srgb, var(--mva-tone) 9%, transparent);
+  color: var(--mva-tone);
+}
+
+.mva-search-clear:focus-visible {
+  outline: none;
+  box-shadow: var(--mva-shadow-focus);
+}
+
+/* ==========================================================================
+   Empty state
+   ========================================================================== */
+.mva-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  padding: 2rem 1.2rem;
+  border: 1px dashed var(--mva-border-strong);
+  border-radius: var(--mva-radius);
+  background: color-mix(in srgb, var(--mva-surface-soft) 75%, transparent);
+  color: var(--mva-text-muted);
+  text-align: center;
+}
+
+.mva-empty-glyph {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-bottom: 0.2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mva-tone) 9%, transparent);
+  color: var(--mva-tone);
+  font-size: 1.3rem;
+}
+
+.mva-empty strong {
+  color: var(--mva-text);
+  font-size: 0.92rem;
+}
+
+.mva-empty-hint {
+  font-size: 0.76rem;
+}
+
+.mva-empty-clear {
+  margin-top: 0.55rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--mva-tone) 24%, var(--mva-border));
+  border-radius: 8px;
+  background: var(--mva-surface);
+  color: var(--mva-tone);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mva-empty-clear:focus-visible {
+  outline: none;
+  box-shadow: var(--mva-shadow-focus);
+}
+
+/* ==========================================================================
+   Variants
+   ========================================================================== */
+.mva-accordion--variant-minimal .mva-item[data-level='0'] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mva-accordion--variant-minimal .mva-item[data-level='0'].mva-item--open {
+  border-color: var(--mva-border);
+  background: var(--mva-surface-soft);
+  box-shadow: none;
+}
+
+.mva-accordion--variant-bordered .mva-item[data-level='0'] {
+  border-color: var(--mva-border-strong);
+  box-shadow: none;
+}
+
+.mva-accordion--variant-bordered .mva-item[data-level='0'].mva-item--open {
+  border-color: color-mix(in srgb, var(--mva-tone) 62%, var(--mva-border));
+  box-shadow: none;
+}
+
+.mva-accordion--variant-glass .mva-item[data-level='0'] {
+  border-color: rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / 0.58);
+  box-shadow: 0 18px 44px -34px rgb(15 23 42 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(14px);
+}
+
+.mva-accordion--variant-glass .mva-item[data-level='0'] > .mva-panel {
+  background: rgb(255 255 255 / 0.54);
+}
+
+/* Unstyled preset: keep behaviour, spacing and accessibility, drop chrome.
+   Pair it with `classes` or plain CSS to match any design system. */
+.mva-accordion--variant-unstyled {
+  --mva-gap: 0;
+  --mva-grid-gap: 0.35rem;
+}
+
+.mva-accordion--variant-unstyled .mva-item,
+.mva-accordion--variant-unstyled .mva-item[data-level='0'],
+.mva-accordion--variant-unstyled .mva-item:not([data-level='0']) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mva-accordion--variant-unstyled .mva-item--open > .mva-header,
+.mva-accordion--variant-unstyled .mva-item[data-level='0'] > .mva-header {
+  border-radius: 0;
+  background: transparent;
+}
+
+.mva-accordion--variant-unstyled .mva-panel,
+.mva-accordion--variant-unstyled .mva-item[data-level='0'] > .mva-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.mva-accordion--variant-unstyled .mva-panel-inner,
+.mva-accordion--variant-unstyled
+  .mva-item[data-level='0']
+  > .mva-panel
+  > .mva-panel-inner {
+  padding-inline-start: 1.15rem;
+}
+
+.mva-accordion--variant-unstyled .mva-panel-inner::before,
+.mva-accordion--variant-unstyled
+  .mva-panel-inner
+  > .mva-accordion
+  > .mva-item::before {
+  display: none;
+}
+
+/* ==========================================================================
+   Items
+   ========================================================================== */
+.mva-item {
+  position: relative;
+  min-width: 0;
+}
+
+/* Depth accents — cycles through a cohesive palette for any depth. */
+.mva-item[data-level='1'] {
+  --mva-tone: var(--mva-tone-1);
+}
+.mva-item[data-level='2'] {
+  --mva-tone: var(--mva-tone-2);
+}
+.mva-item[data-level='3'] {
+  --mva-tone: var(--mva-tone-3);
+}
+.mva-item[data-level='4'] {
+  --mva-tone: var(--mva-tone-4);
+}
+.mva-item[data-level='5'] {
+  --mva-tone: var(--mva-tone-5);
+}
+.mva-item[data-level='6'] {
+  --mva-tone: var(--mva-tone-6);
+}
+.mva-item[data-level='7'] {
+  --mva-tone: var(--mva-tone-7);
+}
+.mva-item[data-level='8'] {
+  --mva-tone: var(--mva-tone-8);
+}
+
+/* Root items are cards. */
+.mva-item[data-level='0'] {
+  border: 1px solid var(--mva-border);
+  border-radius: var(--mva-radius);
+  background: var(--mva-surface);
+  box-shadow: var(--mva-shadow-card);
+  transition: border-color var(--mva-duration) var(--mva-ease),
+    box-shadow var(--mva-duration) var(--mva-ease),
+    background-color var(--mva-duration) var(--mva-ease),
+    opacity var(--mva-duration) var(--mva-ease);
+}
+
+.mva-item[data-level='0'].mva-item--open {
+  border-color: color-mix(in srgb, var(--mva-tone) 36%, var(--mva-border));
+  box-shadow: var(--mva-shadow-open);
+}
+
+/* Nested items are quiet tree rows — no boxes inside boxes. */
+.mva-item:not([data-level='0']) {
+  border-radius: var(--mva-radius-md);
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    opacity var(--mva-duration) var(--mva-ease);
+}
+
+.mva-item:not([data-level='0']).mva-item--open {
+  background: color-mix(in srgb, var(--mva-tone) 4.5%, transparent);
+}
+
+.mva-item--disabled {
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   Header & trigger
+   ========================================================================== */
+.mva-header {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: inherit;
+}
+
+.mva-item--open > .mva-header {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mva-tone) 7%, transparent),
+    transparent
+  );
+  border-radius: var(--mva-radius) var(--mva-radius) 0 0;
+}
+
+.mva-item:not([data-level='0']) > .mva-header {
+  border-radius: var(--mva-radius-md);
+}
+
+.mva-trigger {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.68rem;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--mva-header-h);
+  padding: var(--mva-pad-y) var(--mva-pad-x);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    color var(--mva-duration) var(--mva-ease),
+    box-shadow var(--mva-duration) var(--mva-ease);
+}
+
+.mva-header--has-link > .mva-trigger {
+  padding-inline-end: 2.9rem;
+}
+
+.mva-header--has-actions > .mva-trigger {
+  padding-inline-end: calc(var(--mva-pad-x) * 0.55);
+}
+
+.mva-header--has-link > .mva-actions {
+  margin-inline-end: 1.8rem;
+}
+
+@media (hover: hover) {
+  .mva-trigger:hover {
+    background: color-mix(in srgb, var(--mva-tone) 4.5%, transparent);
+  }
+
+  .mva-item[data-level='0'] > .mva-header > .mva-trigger:hover {
+    background: color-mix(in srgb, var(--mva-tone) 3.5%, transparent);
+  }
+}
+
+.mva-trigger:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--mva-tone), var(--mva-shadow-focus);
+}
+
+.mva-trigger--leaf {
+  cursor: default;
+  color: var(--mva-text-muted);
+}
+
+.mva-trigger--leaf:hover {
+  background: color-mix(in srgb, var(--mva-tone) 3%, transparent);
+}
+
+.mva-trigger--disabled {
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Checkbox, drag handle
+   ========================================================================== */
+.mva-check {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.15rem;
+  min-height: var(--mva-header-h);
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mva-check-box {
+  display: grid;
+  place-items: center;
+  width: 1.08rem;
+  height: 1.08rem;
+  border: 1.5px solid var(--mva-border-strong);
+  border-radius: 5px;
+  background: var(--mva-surface);
+  color: #ffffff;
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    border-color var(--mva-duration) var(--mva-ease),
+    transform var(--mva-duration) var(--mva-ease);
+}
+
+.mva-check-box svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.mva-check-box--checked,
+.mva-check-box--mixed {
+  border-color: var(--mva-tone);
+  background: var(--mva-tone);
+}
+
+.mva-check:hover .mva-check-box {
+  border-color: var(--mva-tone);
+  transform: scale(1.04);
+}
+
+.mva-check:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--mva-tone);
+}
+
+.mva-check:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mva-drag-handle {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  align-self: stretch;
+  width: 1.45rem;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--mva-text-soft);
+  cursor: grab;
+  opacity: 0;
+  touch-action: none;
+  transition: opacity var(--mva-duration) var(--mva-ease),
+    color var(--mva-duration) var(--mva-ease);
+}
+
+.mva-drag-handle svg {
+  width: 0.62rem;
+  height: 0.95rem;
+}
+
+.mva-item:hover > .mva-header > .mva-drag-handle,
+.mva-drag-handle:focus-visible,
+.mva-item--grabbed > .mva-header > .mva-drag-handle {
+  opacity: 0.8;
+}
+
+.mva-drag-handle:hover,
+.mva-drag-handle:focus-visible {
+  color: var(--mva-tone);
+  opacity: 1;
+}
+
+.mva-drag-handle:focus-visible {
+  outline: 1px solid var(--mva-tone);
+  outline-offset: -3px;
+}
+
+.mva-drag-handle:active {
+  cursor: grabbing;
+}
+
+.mva-drag-handle:disabled {
+  cursor: not-allowed;
+  opacity: 0.2;
+}
+
+@media (hover: none) {
+  .mva-drag-handle {
+    opacity: 0.55;
+  }
+}
+
+/* ==========================================================================
+   Indicator / leaf marker / avatar / icon
+   ========================================================================== */
+.mva-chevron {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--mva-icon-size);
+  height: var(--mva-icon-size);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mva-tone) 9%, transparent);
+  color: var(--mva-tone);
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    color var(--mva-duration) var(--mva-ease);
+}
+
+.mva-chevron svg {
+  width: 58%;
+  height: 58%;
+  transition: transform var(--mva-duration) var(--mva-ease);
+}
+
+.mva-chevron--open {
+  background: var(--mva-tone);
+  color: #ffffff;
+}
+
+.mva-chevron--open svg {
+  transform: rotate(90deg);
+}
+
+.mva-accordion--plus .mva-chevron--open svg {
+  transform: rotate(45deg);
+}
+
+.mva-chevron--loading {
+  background: color-mix(in srgb, var(--mva-tone) 12%, transparent);
+}
+
+.mva-spinner {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.6px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: mva-spin 0.7s linear infinite;
+}
+
+@keyframes mva-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mva-leaf-dot {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--mva-icon-size);
+  height: var(--mva-icon-size);
+}
+
+.mva-leaf-dot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--mva-tone) 38%,
+    var(--mva-border-strong)
+  );
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-tone) 8%, transparent);
+}
+
+.mva-avatar,
+.mva-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--mva-avatar-size);
+  height: var(--mva-avatar-size);
+  overflow: hidden;
+  border-radius: 0.6rem;
+}
+
+.mva-avatar {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--mva-tone) 72%, #ffffff),
+    var(--mva-tone)
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mva-icon {
+  background: color-mix(in srgb, var(--mva-tone) 10%, transparent);
+  color: var(--mva-tone);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mva-avatar img,
+.mva-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Text, status, badges
+   ========================================================================== */
+.mva-heading {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.08rem;
+}
+
+.mva-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.mva-title {
+  overflow: hidden;
+  color: var(--mva-text);
+  font-size: var(--mva-title-size);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mva-item--leaf > .mva-header .mva-title {
+  color: var(--mva-text-muted);
+  font-weight: 500;
+}
+
+.mva-item--open > .mva-header .mva-title {
+  color: color-mix(in srgb, var(--mva-tone) 62%, var(--mva-text));
+}
+
+.mva-subtitle {
+  overflow: hidden;
+  color: var(--mva-text-soft);
+  font-size: var(--mva-subtitle-size);
+  font-weight: 400;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mva-mark {
+  padding: 0 0.06em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--mva-tone) 20%, transparent);
+  color: inherit;
+}
+
+.mva-status {
+  flex: 0 0 auto;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: var(--mva-text-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-text-soft) 12%, transparent);
+}
+
+.mva-item[data-status='success'] .mva-status {
+  background: var(--mva-success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-success) 16%, transparent);
+}
+
+.mva-item[data-status='warning'] .mva-status {
+  background: var(--mva-warning);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-warning) 16%, transparent);
+}
+
+.mva-item[data-status='danger'] .mva-status,
+.mva-item[data-status='error'] .mva-status {
+  background: var(--mva-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-danger) 16%, transparent);
+}
+
+.mva-item[data-status='info'] .mva-status {
+  background: var(--mva-info);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-info) 16%, transparent);
+}
+
+.mva-badge {
+  flex: 0 0 auto;
+  padding: 0.16rem 0.46rem;
+  border: 1px solid color-mix(in srgb, var(--mva-tone) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mva-tone) 9%, transparent);
+  color: var(--mva-tone);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.mva-meta {
+  flex: 0 0 auto;
+  color: var(--mva-text-soft);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mva-count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding: 0 0.42rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mva-tone) 9%, transparent);
+  color: var(--mva-tone);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Actions / external link / custom slot
+   ========================================================================== */
+.mva-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.12rem;
+  padding-inline-end: 0.42rem;
+}
+
+.mva-action {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.28rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mva-text-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    color var(--mva-duration) var(--mva-ease);
+}
+
+.mva-action:hover {
+  background: color-mix(in srgb, var(--mva-tone) 10%, transparent);
+  color: var(--mva-tone);
+}
+
+.mva-action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--mva-ring);
+}
+
+.mva-action--danger:hover {
+  background: color-mix(in srgb, var(--mva-danger) 12%, transparent);
+  color: var(--mva-danger);
+}
+
+.mva-action--disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.mva-action-text {
+  padding: 0 0.2rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mva-link {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  inset-inline-end: 0.68rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: var(--mva-radius-sm);
+  background: transparent;
+  color: var(--mva-text-soft);
+  opacity: 0.55;
+  text-decoration: none;
+  transform: translateY(-50%);
+  transition: background-color var(--mva-duration) var(--mva-ease),
+    color var(--mva-duration) var(--mva-ease), opacity var(--mva-duration)
+    var(--mva-ease);
+}
+
+.mva-header:hover .mva-link,
+.mva-link:focus-visible {
+  background: color-mix(in srgb, var(--mva-tone) 9%, transparent);
+  color: var(--mva-tone);
+  opacity: 1;
+}
+
+.mva-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--mva-ring);
+}
+
+.mva-link-icon {
+  width: 0.88rem;
+  height: 0.88rem;
+}
+
+.mva-slot {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Panel, connector rails, loading
+   ========================================================================== */
+.mva-panel {
+  overflow: hidden;
+}
+
+.mva-item[data-level='0'] > .mva-panel {
+  border-top: 1px solid
+    color-mix(in srgb, var(--mva-tone) 13%, var(--mva-border));
+  border-radius: 0 0 var(--mva-radius) var(--mva-radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mva-tone) 2.5%, #ffffff),
+    #ffffff 65%
+  );
+}
+
+.mva-panel-inner {
+  position: relative;
+  padding-block: 0.55rem 0.7rem;
+  padding-inline: 1.4rem 0.7rem;
+}
+
+.mva-item[data-level='0'] > .mva-panel > .mva-panel-inner {
+  padding-block: 0.7rem 1rem;
+  padding-inline: 2.1rem 0.9rem;
+}
+
+/* Vertical rail: one continuous line per nesting level. */
+.mva-panel-inner::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  bottom: 0.85rem;
+  inset-inline-start: 0.78rem;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mva-tone) 52%, transparent),
+    color-mix(in srgb, var(--mva-border) 55%, transparent)
+  );
+  opacity: 0.75;
+}
+
+.mva-item[data-level='0'] > .mva-panel > .mva-panel-inner::before {
+  inset-inline-start: 1.22rem;
+}
+
+/* Horizontal elbow connects the rail to each child row. */
+.mva-panel-inner > .mva-accordion > .mva-item::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--mva-header-h) / 2);
+  inset-inline-start: -0.62rem;
+  width: 0.62rem;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--mva-tone) 28%,
+    var(--mva-border)
+  );
+}
+
+.mva-item[data-level='0']
+  > .mva-panel
+  > .mva-panel-inner
+  > .mva-accordion
+  > .mva-item::before {
+  inset-inline-start: -0.88rem;
+  width: 0.88rem;
+}
+
+.mva-accordion--no-connectors .mva-panel-inner::before,
+.mva-accordion--no-connectors
+  .mva-panel-inner
+  > .mva-accordion
+  > .mva-item::before {
+  display: none;
+}
+
+.mva-accordion--no-connectors .mva-panel-inner {
+  padding-inline-start: 0.75rem;
+}
+
+.mva-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.2rem;
+  color: var(--mva-text-soft);
+  font-size: 0.78rem;
+}
+
+.mva-loading .mva-spinner {
+  width: 1rem;
+  height: 1rem;
+  color: var(--mva-tone);
+}
+
+.mva-load-btn {
+  padding: 0.4rem 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--mva-tone) 28%, var(--mva-border));
+  border-radius: 8px;
+  background: var(--mva-surface);
+  color: var(--mva-tone);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mva-load-btn:hover {
+  background: color-mix(in srgb, var(--mva-tone) 7%, var(--mva-surface));
+}
+
+.mva-load-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--mva-shadow-focus);
+}
+
+/* ==========================================================================
+   Drag & drop states
+   ========================================================================== */
+.mva-item--dragging {
+  opacity: 0.38;
+}
+
+.mva-item--grabbed > .mva-header {
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--mva-tone),
+    0 0 0 4px color-mix(in srgb, var(--mva-tone) 14%, transparent);
+}
+
+.mva-item--drop-before::after,
+.mva-item--drop-after::after {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--mva-tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mva-tone) 16%, transparent);
+  pointer-events: none;
+}
+
+.mva-item--drop-before::after {
+  top: -5px;
+}
+
+.mva-item--drop-after::after {
+  bottom: -5px;
+}
+
+.mva-item--drop-inside > .mva-header {
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--mva-tone) 8%, transparent);
+  box-shadow: inset 0 0 0 2px var(--mva-tone);
+}
+
+.mva-drag-ghost {
+  position: fixed;
+  z-index: 99999;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(20rem, 70vw);
+  padding: 0.48rem 0.68rem;
+  border: 1px solid rgb(148 163 184 / 0.32);
+  border-radius: 10px;
+  background: #0f172a;
+  box-shadow: 0 18px 40px -18px rgb(15 23 42 / 0.65);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mva-drag-ghost-grip {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  letter-spacing: -0.08em;
+}
+
+.mva-drag-ghost-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mva-drag-ghost-badge {
+  flex: 0 0 auto;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: rgb(59 130 246 / 0.25);
+  color: #93c5fd;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Collapse transition
+   ========================================================================== */
+.mva-collapse-enter-active,
+.mva-collapse-leave-active {
+  overflow: hidden;
+  transition: height var(--mva-duration-slow) var(--mva-ease),
+    opacity var(--mva-duration-slow) var(--mva-ease);
+}
+
+.mva-collapse-enter-from,
+.mva-collapse-leave-to {
+  opacity: 0;
+}
+
+.mva-accordion--no-animation .mva-collapse-enter-active,
+.mva-accordion--no-animation .mva-collapse-leave-active {
+  transition: none;
+}
+
+/* ==========================================================================
+   RTL (logical properties do most of the work; icons need a mirror)
+   ========================================================================== */
+:dir(rtl) .mva-chevron svg {
+  transform: scaleX(-1);
+}
+
+:dir(rtl) .mva-chevron--open svg {
+  transform: scaleX(-1) rotate(90deg);
+}
+
+:dir(rtl) .mva-accordion--plus .mva-chevron--open svg {
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Accessibility helpers
+   ========================================================================== */
+.mva-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 860px) {
+  .mva-accordion--layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .mva-accordion--root {
+    --mva-pad-x: 0.82rem;
+    --mva-pad-y: 0.72rem;
+    --mva-header-h: 3.25rem;
+    --mva-gap: 0.55rem;
+    --mva-radius: 14px;
+  }
+
+  .mva-subtitle {
+    display: none;
+  }
+
+  /* Narrow rows leave little room for the title once selection, drag, badge
+     and actions are laid out. Drop the decorative badge and let the title
+     wrap to two lines instead of truncating to a few characters. */
+  .mva-badge {
+    display: none;
+  }
+
+  .mva-title {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: break-word;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .mva-trigger {
+    gap: 0.58rem;
+  }
+
+  .mva-header--has-link > .mva-trigger {
+    padding-inline-end: 2.65rem;
+  }
+
+  .mva-link {
+    inset-inline-end: 0.52rem;
+    opacity: 0.75;
+  }
+
+  .mva-count {
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.32rem;
+  }
+
+  .mva-meta {
+    display: none;
+  }
+
+  .mva-check {
+    width: 1.9rem;
+  }
+
+  .mva-drag-handle {
+    width: 1.25rem;
+  }
+
+  .mva-panel-inner {
+    padding-inline-start: 1.15rem;
+  }
+
+  .mva-item[data-level='0'] > .mva-panel > .mva-panel-inner {
+    padding-inline-start: 1.65rem;
+  }
+
+  .mva-panel-inner::before {
+    inset-inline-start: 0.6rem;
+  }
+
+  .mva-item[data-level='0'] > .mva-panel > .mva-panel-inner::before {
+    inset-inline-start: 0.92rem;
+  }
+
+  .mva-panel-inner > .mva-accordion > .mva-item::before {
+    inset-inline-start: -0.55rem;
+    width: 0.55rem;
+  }
+
+  .mva-item[data-level='0']
+    > .mva-panel
+    > .mva-panel-inner
+    > .mva-accordion
+    > .mva-item::before {
+    inset-inline-start: -0.73rem;
+    width: 0.73rem;
+  }
+
+  .mva-search-input {
+    min-height: 2.7rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .mva-collapse-enter-active,
+  .mva-collapse-leave-active {
+    transition: none;
+  }
+
+  .mva-chevron,
+  .mva-chevron svg,
+  .mva-trigger,
+  .mva-link,
+  .mva-item,
+  .mva-search-input,
+  .mva-drag-handle,
+  .mva-check-box,
+  .mva-drag-ghost {
+    transition: none !important;
+  }
+
+  .mva-spinner {
+    animation-duration: 1.6s;
+  }
+}
