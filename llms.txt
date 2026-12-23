@@ -96,7 +96,21 @@ const openIds = ref(['frontend'])
   `redo`, `clearHistory`, `focusItem`, `scrollToItem`,
   `clearPersistedState`, `resetLazyState`.
 
+## Security
+
+Item fields render as text — there is no `v-html` anywhere in the component.
+Link URLs are scheme-checked (`http`, `https`, `mailto`, `tel`, relative,
+protocol-relative, hash) and images allow only `http(s)`, relative, `blob:`
+and `data:image/*`. Persistence stores id arrays, never item payloads. Slot
+content is the application's own code and is trusted. No network requests, no
+analytics, no install scripts.
+
 ## Full documentation
 
-See README.md in this package for the complete guide with recipes,
-or the repository link above.
+- `README.md` — the complete guide with 14 recipes.
+- `AGENTS.md` — rules for AI agents changing this repository, and the two
+  things agents most often get wrong (the separate stylesheet import, and
+  reshaping data by hand instead of using `fields` / `adapter`).
+- `SECURITY.md` — threat model and private vulnerability reporting.
+
+Or the repository link above.

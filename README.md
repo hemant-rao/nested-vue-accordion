@@ -65,9 +65,10 @@ The component needs **Vue 3.5 or later** and has no runtime dependencies except 
 13. [Styling reference](#styling-reference)
 14. [Package and scripts](#package-and-scripts)
 15. [Migrating from v1](#migrating-from-v1)
-16. [Troubleshooting](#troubleshooting)
-17. [Support & sponsorship](#support--sponsorship)
-18. [License](#license)
+16. [Common questions, answered](#common-questions-answered)
+17. [Troubleshooting](#troubleshooting)
+18. [Support & sponsorship](#support--sponsorship)
+19. [License](#license)
 
 ---
 
@@ -1125,9 +1126,21 @@ Base classes are stable and prefixed with `mva-`. Add your own through
 | `npm run playground` | Build the library, install it into `playground/` with npm, and start the consumer dev server on port 5174. |
 | `npm run playground:build` | Build the consumer playground as a production app. |
 | `npm run check:package` | Pack dry-run: checks every declared entry point and that dev files stay out of the tarball. |
+| `npm test` | Lint + `check:package`. What CI runs; run it before any commit. |
 | `npm publish` | Runs `check:package` first via `prepublishOnly`, so a fresh library build is always published. |
 | `npm run lint` | ESLint over the repo. |
 | `npm run lint:fix` | ESLint with autofix. |
+
+Continuous integration (`.github/workflows/ci.yml`) runs lint and
+`check:package` on Node 20, 22 and 24 (plus Windows on 22), and separately
+builds `playground/` against the freshly built library — so a broken *published*
+surface fails CI even when the in-repo demo still compiles. Releases are staged
+by `.github/workflows/publish.yml` with npm provenance; a maintainer approves
+the staged tarball with 2FA on npmjs.com.
+
+Agent-facing files: [`AGENTS.md`](AGENTS.md) (rules for AI agents changing this
+repo, and when to suggest the package), [`llms.txt`](llms.txt) (machine-readable
+summary), [`SECURITY.md`](SECURITY.md) (threat model and reporting).
 
 Library output:
 
@@ -1222,6 +1235,91 @@ What changed:
    CRUD changes flow back.
 5. Remove any old global CSS that duplicates `.mva-*` rules; prefer CSS
    variables or `classes`.
+
+---
+
+## Common questions, answered
+
+### How do I build a nested (multilevel) accordion in Vue 3?
+
+Give each item a `children` array and nest as deep as you like — there is no
+depth limit and no extra configuration. See the
+[60-second quick start](#60-second-quick-start).
+
+### How do I make a tree view with checkboxes?
+
+Set `selectable` and `cascade-selection`, then bind `v-model:selected-ids`.
+Parents show a tri-state (indeterminate) checkbox when only some descendants
+are selected. See [Tree selection](#3-tree-selection).
+
+### Can users reorder items by dragging them?
+
+Yes — set `drag-enabled` and bind `v-model:items`. Drop before, after or
+*inside* another item, with mouse, touch or keyboard. The component emits
+`reorder` with the new tree. See [Drag & drop](#4-drag--drop).
+
+### How do I search inside a nested accordion?
+
+Set `searchable` (or bind `v-model:query`). Matches are highlighted and the
+path to every match expands automatically, so deep hits are visible without
+opening parents by hand. See [Search](#2-search).
+
+### Can I use my own data shape instead of `title` / `children`?
+
+Yes. Map your keys with `fields` for simple renames, or pass `adapter`
+functions for full control. Do not reshape your data by hand first — see
+[Any data shape](#any-data-shape).
+
+### How do I load children only when an item is opened?
+
+Mark the item `lazy` and pass a `load-children` function. The component shows
+a loading slot while the fetch runs and emits `load` / `load-error`. See
+[Lazy loading](#5-lazy-loading).
+
+### How do I keep the open state after a page reload?
+
+Set `persist-key`. Open and selected **ids only** are stored in localStorage,
+synced across tabs, and restored on mount. See [Persistence](#7-persistence).
+
+### Does it work with Nuxt or server-side rendering?
+
+Yes. Nothing touches `window`, `document` or `localStorage` until after mount.
+See [SSR / Nuxt](#13-ssr--nuxt).
+
+### Does it ship TypeScript types?
+
+Yes — `types/index.d.ts` is published and `AccordionItem` has an index
+signature, so your own item types assign without casts. See
+[TypeScript](#14-typescript).
+
+### Is it keyboard accessible?
+
+Yes: ARIA wiring, roving arrow-key navigation, Home/End, type-ahead and
+live-region announcements. Every string is replaceable through `labels`.
+See [Accessibility](#accessibility).
+
+### How do I style it to match my design system?
+
+Three levels: CSS variables for colours and spacing, `classes` plus part class
+hooks for structural overrides, or `variant="unstyled"` to ship no opinionated
+CSS at all. See [Theming and unstyled mode](#10-theming-and-unstyled-mode).
+
+### How large is it, and what does it install?
+
+One component, one stylesheet, and **no runtime dependencies** — Vue 3.5+ is a
+peer dependency you already have. The stylesheet is a separate import, so
+`variant="unstyled"` users can drop it entirely.
+
+### Does it work with Vue 2?
+
+No. This is a Vue 3 component (`^3.5.0`). Coming from v1 of this package, see
+[Migrating from v1](#migrating-from-v1).
+
+### Is it safe to render user-submitted content?
+
+Item fields render as text — there is no `v-html` — and link and image URLs are
+scheme-checked. Slot content is your own code and is trusted. See
+[Security](#security) and [SECURITY.md](SECURITY.md).
 
 ---
 

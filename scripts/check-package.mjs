@@ -58,6 +58,7 @@ const required = [
   'README.md',
   'LICENSE',
   'llms.txt',
+  'AGENTS.md',
   'types/index.d.ts',
   'dist/nested-vue-accordion.esm.js',
   'dist/nested-vue-accordion.cjs',
