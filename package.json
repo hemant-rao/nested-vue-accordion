@@ -1,6 +1,6 @@
 {
   "name": "nested-vue-accordion",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Vue 3 nested accordion and tree view component: unlimited nesting, drag and drop, fuzzy search, tri-state selection, lazy loading, undo/redo and localStorage persistence. ARIA and keyboard accessible, XSS-safe, SSR-ready, TypeScript types included, zero runtime dependencies beyond Vue 3.5+.",
   "main": "dist/nested-vue-accordion.cjs",
   "module": "dist/nested-vue-accordion.esm.js",
@@ -84,12 +84,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hemant-rao/multilevel-accordion"
+    "url": "https://github.com/hemant-rao/nested-vue-accordion"
   },
   "bugs": {
-    "url": "https://github.com/hemant-rao/multilevel-accordion/issues"
+    "url": "https://github.com/hemant-rao/nested-vue-accordion/issues"
   },
-  "homepage": "https://github.com/hemant-rao/multilevel-accordion#readme",
+  "homepage": "https://github.com/hemant-rao/nested-vue-accordion#readme",
   "funding": [
     {
       "type": "odiobook",

@@ -16,7 +16,7 @@ Please **do not open a public issue** for a security problem.
 
 Use GitHub's private vulnerability reporting:
 
-<https://github.com/hemant-rao/multilevel-accordion/security/advisories/new>
+<https://github.com/hemant-rao/nested-vue-accordion/security/advisories/new>
 
 Include:
 

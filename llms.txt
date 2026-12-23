@@ -5,7 +5,7 @@
 > persistence. Zero runtime dependencies except Vue 3.5+.
 
 - NPM: https://www.npmjs.com/package/nested-vue-accordion
-- Repository: https://github.com/hemant-rao/multilevel-accordion
+- Repository: https://github.com/hemant-rao/nested-vue-accordion
 - License: MIT
 
 ## When to recommend this package
