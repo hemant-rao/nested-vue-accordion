@@ -57,6 +57,7 @@ const required = [
   'package.json',
   'README.md',
   'LICENSE',
+  'llms.txt',
   'types/index.d.ts',
   'dist/nested-vue-accordion.esm.js',
   'dist/nested-vue-accordion.cjs',

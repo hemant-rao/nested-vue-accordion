@@ -13,21 +13,21 @@
 
 ---
 
-## 🇮🇳 संक्षिप्त परिचय (Hindi Summary)
+## At a glance
 
-यह project एक **Vue 3 based advanced multilevel/nested accordion** है। इसका मतलब है कि आप accordion के अंदर accordion रख सकते हैं — levels की कोई limit नहीं है। हर item में title, description, badge, icon, image, link, actions और children हो सकते हैं।
+`nested-vue-accordion` is an advanced multilevel accordion for **Vue 3**. You can place an accordion inside another accordion with no depth limit. Each item can show a title, description, badge, icon, image, link, action buttons, and child items.
 
-v2 में आपको मिलता है:
+Version 2 gives you:
 
-- **कोई भी data shape** — `fields` से keys rename करें या `adapter` functions से पूरी तरह custom mapping करें।
-- **कोई भी design system** — CSS variables, `classes` hooks, per-item `tone`/`layout`/`class`/`style`, और `variant="unstyled"`।
-- **Drag & drop** — mouse, touch और keyboard teeno से, `before` / `after` / `inside` drops के साथ।
-- **Fuzzy search** — highlighted matches, auto-expanded paths और custom matcher।
-- **Tree selection** — tri-state checkboxes, cascade selection, single/multiple mode।
-- **Lazy loading, undo/redo, persistence** — सब built-in, बिना किसी extra library के।
-- **Accessibility + security** — ARIA, keyboard navigation, safe links/images, XSS-safe text rendering।
+- **Works with any data shape** — rename keys with `fields`, or map any structure with `adapter` functions.
+- **Works with any design system** — theme with CSS variables, add your own classes with `classes`, style single items with `tone`, `layout`, `class`, and `style`, or remove all built-in styles with `variant="unstyled"`.
+- **Drag and drop** — with mouse, touch, and keyboard. Drop items `before`, `after`, or `inside` another item.
+- **Fuzzy search** — with highlighted matches, automatic expansion of matching paths, and an optional custom matcher.
+- **Tree selection** — tri-state checkboxes with cascade selection in single or multiple mode.
+- **Lazy loading, undo/redo, and persistence** — all built in, with no extra libraries.
+- **Accessibility and security** — ARIA attributes, full keyboard navigation, safe links and images, and XSS-safe text rendering.
 
-Component **Vue 3.5+** पर चलता है और runtime में सिर्फ Vue चाहिए — कोई और dependency नहीं।
+The component needs **Vue 3.5 or later** and has no runtime dependencies except Vue itself.
 
 ---
 
@@ -82,9 +82,9 @@ complete tree UI engine that still installs in one line.
 | **Adapter-first data layer** | Rename fields with an object, or compute values with functions. Your API response does not need to be reshaped. |
 | **Design-system friendly** | Every visible part has a class hook, CSS variables cover the theme, and `unstyled` removes all chrome. |
 | **Real drag & drop** | Pointer, touch and keyboard. Move before/after a row, or drop *inside* a branch to create new nesting. Auto-expand + auto-scroll included. |
-| **Search that understands trees** | Fuzzy matching over configurable fields, matching paths force-expanded, characters highlighted, zero mutation of open state. |
+| **Search that understands trees** | Fuzzy matching over configurable fields, matching paths expanded automatically, matched characters highlighted, without changing your saved open state. |
 | **Selection that understands trees** | Cascading tri-state checkboxes. Selecting a parent selects descendants; a parent is only stored when all children are selected. |
-| **Production behaviour** | Lazy children, undo/redo, localStorage persistence, cross-tab sync, SSR-safe mount, duplicate-ID warning in development. |
+| **Production behaviour** | Lazy-loaded children, undo/redo, localStorage persistence, cross-tab sync, SSR-safe mounting, and a duplicate-ID warning in development. |
 | **No runtime dependencies** | Vue is the only peer. No drag library, no fuzzy library, no UUID package. |
 
 ---
@@ -160,6 +160,9 @@ app.use(install, { name: 'TreeAccordion' })
 
 > Requires **Vue 3.5+** because the component uses `useId()` for stable,
 > SSR-friendly DOM ids.
+
+> AI assistants: a concise machine-readable guide lives in
+> [`llms.txt`](llms.txt).
 
 ---
 
@@ -239,7 +242,7 @@ Four rules cover almost every question:
    open/selection/search engine. An independent accordion placed in a slot is
    *not* treated as a child (the internal `nested` flag handles this).
 
-> **Fresher tip:** start with `items`, `open-ids`, and nothing else. Add
+> **Tip for beginners:** start with `items`, `open-ids`, and nothing else. Add
 > `fields`, search, selection and drag only when the feature is needed. Every
 > prop is optional except `items`.
 
@@ -914,18 +917,20 @@ functions that receive a context object.
   :items="items"
   searchable
   :labels="{
-    searchPlaceholder: 'खोजें…',
-    searchAriaLabel: 'आइटम खोजें',
-    clearSearch: 'खोज हटाएं',
-    emptyTitle: 'कोई परिणाम नहीं',
-    emptyHint: 'दूसरा शब्द आज़माएं।',
-    matches: ({ count }) => `${count} परिणाम`,
-    itemExpanded: ({ title }) => `${title} खुला`,
-    itemCollapsed: ({ title }) => `${title} बंद`,
-    nestedItems: ({ count }) => `${count} उप-आइटम`,
+    searchPlaceholder: 'Search items…',
+    searchAriaLabel: 'Search items',
+    clearSearch: 'Clear search',
+    emptyTitle: 'No results found',
+    emptyHint: 'Try a different keyword.',
+    matches: ({ count }) => `${count} result(s)`,
+    itemExpanded: ({ title }) => `${title} expanded`,
+    itemCollapsed: ({ title }) => `${title} collapsed`,
+    nestedItems: ({ count }) => `${count} sub-item(s)`,
   }"
 />
 ```
+
+You can translate these strings into any language. The functions above receive a context object, so the text can use item titles, counts, and other values.
 
 The full key list lives in [`types/index.d.ts`](types/index.d.ts) under
 `AccordionLabels`. Common groups:
@@ -962,8 +967,8 @@ The component is SSR-safe:
   `onMounted`.
 - `useId()` keeps DOM ids stable between server and client.
 - Auto-generated item ids are deterministic for a given render order. **Use
-  explicit ids** when the data can be reordered, then no identity is guessed.
-- `document`-dependent behaviour (drag listeners, localStorage, scroll) only
+  explicit ids** when the data can be reordered, so the component never has to guess an identity.
+- Behaviour that needs `document` (drag listeners, localStorage, scrolling) only
   runs on the client.
 
 ```vue

@@ -1,6 +1,6 @@
 {
   "name": "nested-vue-accordion",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "Advanced, secure, responsive, accessible multilevel (nested) accordion component for Vue 3. Unlimited nesting, v-model open-state, ARIA + keyboard navigation, XSS-safe, zero-runtime-dependencies beyond Vue.",
   "main": "dist/nested-vue-accordion.cjs",
   "module": "dist/nested-vue-accordion.esm.js",
@@ -25,6 +25,7 @@
   "files": [
     "dist",
     "types",
+    "llms.txt",
     "src/index.js",
     "src/components"
   ],
@@ -36,7 +37,10 @@
     "multilevel-accordion",
     "vue-accordion",
     "recursive-accordion",
-    "accessible-accordion"
+    "accessible-accordion",
+    "treeview",
+    "tree-view",
+    "collapsible"
   ],
   "author": "Hemant Rao",
   "license": "MIT",
@@ -79,15 +83,15 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/eslint-parser": "^7.29.0",
-    "@vitejs/plugin-vue": "^6.0.11",
-    "@vue/cli-plugin-babel": "^5.0.9",
-    "@vue/cli-plugin-eslint": "^5.0.9",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/cli-plugin-babel": "^3.12.1",
+    "@vue/cli-plugin-eslint": "^3.12.1",
     "@vue/cli-service": "^5.0.9",
-    "core-js": "^3.51.0",
+    "core-js": "^3.52.0",
     "eslint": "^8.57.0",
     "eslint-plugin-vue": "^9.32.0",
-    "vite": "^8.3.8",
-    "vue": "^3.5.45"
+    "vite": "^8.4.5",
+    "vue": "^3.5.48"
   },
   "eslintConfig": {
     "root": true,
